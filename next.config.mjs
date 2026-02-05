@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-  reactCompiler: true,
+  async rewrites() {
+    return [
+      {
+        source: '/api_proxy/:path*',
+        destination: 'https://fbblsrv2.betterland.co.th/:path*', 
+      },
+    ];
+  },
 };
 
 export default nextConfig;
